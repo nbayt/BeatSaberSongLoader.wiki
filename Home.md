@@ -1,1 +1,1 @@
-Welcome to the BeatSaberSongLoader wiki!
+Welcome to the BeatSaberSongLoader Difficulty Calculator wiki!
