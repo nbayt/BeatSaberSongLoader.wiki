@@ -8,10 +8,12 @@ A quick overview on how difficulty is calculated for songs.
 	- Next is cut awkwardness, which is defined as cutting in the same direction.
 	  - This only applies if the note is "behind" the previous note cut direction wise.
 	  - Plan is to support based on cut angles as well.
-	- Next would be readability, WIP right now but high priority for sure!
+	- Next up is readability, we add up each note in the stack's score together and return that.
+          - We only consider notes less than or equal to one beat away.
+          - Notes that are fully masked are given a higher score, partial masking is less of course.
 	- Finally the temporal distance from the last note of the same color.
 	  - Currently `Math.Pow(diff_score, 1f + (0.375 / (dist_time*_secondsPerBeat)) * 0.87f)`
-	  - Time was changed to be based on a 160 BPM song, so 1/1s on a 80 are not the same as 1/1s on 160
+	  - Time was changed to be based on a 160 BPM song, so a 4/4 on a 80bpm song is the same as 2/1\4 on 160bpm.
 	- Another scalar is applied is the note is a circle note.
 	  - If prior same color note is also circle, then severe difficulty reduction.
 
